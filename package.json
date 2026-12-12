@@ -1,0 +1,13 @@
+{
+  "name": "wildcard-router",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OnSmalltalk Media infra: *.onsmalltalk.com wildcard reverse proxy (websites lane)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

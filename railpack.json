@@ -1,0 +1,7 @@
+{
+  "$schema": "https://schema.railway.com",
+  "provider": "node",
+  "deploy": {
+    "startCommand": "node server.js"
+  }
+}
