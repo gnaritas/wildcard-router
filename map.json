@@ -69,10 +69,7 @@
  "goldenboy-rochester": "https://goldenboy-rochester-demo.up.railway.app",
  "goodmart-sea": "https://goodmart-sea-demo.up.railway.app",
  "gpt-wine-spirits-cockeysville": "https://gpt-wine-spirits-cockeysville-demo.up.railway.app",
- "halcyon-bakery-cafe-memphis": {
-  "kind": "demo",
-  "origin": "https://halcyon-bakery-cafe-memphis-demo.up.railway.app"
- },
+ "halcyon-bakery-cafe-memphis": "https://halcyon-bakery-cafe-memphis-demo.up.railway.app",
  "happy-belly-bakery": "https://happy-belly-bakery-demo.up.railway.app",
  "havis-natural-frozen-yogurt-miami-beach": "https://havis-natural-frozen-yogurt-miami-beach-demo.up.railway.app",
  "heathen-vintage-and-supply": "https://heathen-vintage-and-supply-demo.up.railway.app",
