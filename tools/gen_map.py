@@ -13,6 +13,7 @@ Usage: python3 tools/gen_map.py [--no-walk]
 import argparse
 import concurrent.futures as cf
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -27,10 +28,18 @@ _ENV_CACHE = {}
 
 
 def gql(query):
-    cfg = json.load(open(RAILWAY_CFG))
+    tok = os.environ.get("RAILWAY_API_TOKEN")
+    if not tok:
+        try:
+            tok = open("/Users/rleon/.hermes/projects/websites/credentials/railway_api_token.txt").read().strip()
+        except OSError:
+            pass
+    if not tok:
+        cfg = json.load(open(RAILWAY_CFG))
+        tok = cfg['user']['accessToken']
     body = json.dumps({'query': query}).encode()
     req = urllib.request.Request('https://backboard.railway.com/graphql/v2', data=body, headers={
-        'Authorization': f"Bearer {cfg['user']['accessToken']}",
+        'Authorization': f"Bearer {tok}",
         'Content-Type': 'application/json',
         'User-Agent': 'railway-cli/4.0 (websites-lane wildcard-router)'})
     try:
