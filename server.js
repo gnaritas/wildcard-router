@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * wildcard-router — OnSmalltalk Media infrastructure (websites lane, card t_a5198df8)
+ * wildcard-router — First Day Open infrastructure (websites lane, card t_a5198df8)
  *
- * One Railway service holding the wildcard custom domain *.onsmalltalk.com.
- * Every <slug>.onsmalltalk.com subdomain without its own exact DNS record lands
+ * One Railway service holding the wildcard custom domain *.firstdayopen.com.
+ * Every <slug>.firstdayopen.com subdomain without its own exact DNS record lands
  * here; we map slug -> origin service host (map.json, generated from lane.db by
  * tools/gen_map.py) and reverse-proxy. Dumb + stateless: no client logic, no
  * secrets, no database. Redeploy with a fresh map.json to add sites.
@@ -12,7 +12,7 @@
  *   host              -> origin's own host (Railway edge routes on its generated
  *                        domain; per-slug custom domains are deleted at cutover,
  *                        so the origin host must be what routes)
- *   x-forwarded-host  -> original <slug>.onsmalltalk.com (truth of where asked)
+ *   x-forwarded-host  -> original <slug>.firstdayopen.com (truth of where asked)
  *   x-forwarded-for   -> client IP chain
  *   x-forwarded-proto -> https
  */
@@ -53,7 +53,7 @@ const NOT_FOUND_PAGE = `<!doctype html>
   <div class="card">
     <h1>This site is being set up — check back shortly.</h1>
     <p>The page you asked for is not live yet. If you own this business and want a website like this, we build them fast.</p>
-    <div class="brand">OnSmalltalk Media</div>
+    <div class="brand">First Day Open</div>
   </div>
 </body>
 </html>`;
@@ -66,7 +66,7 @@ function slugOf(hostHeader) {
   const colon = h.indexOf(':');
   if (colon >= 0) h = h.slice(0, colon);
   const parts = h.split('.');
-  // Require at least two labels (slug.onsmalltalk.com); a bare hostname is not a slug.
+  // Require at least two labels (slug.firstdayopen.com); a bare hostname is not a slug.
   if (parts.length < 2) return null;
   return parts[0] || null;
 }

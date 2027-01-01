@@ -1,9 +1,9 @@
 # wildcard-router
 
-OnSmalltalk Media infrastructure (websites lane, card t_a5198df8).
+First Day Open infrastructure (websites lane, card t_a5198df8).
 
-One Railway service holding the wildcard custom domain `*.onsmalltalk.com`.
-Every subdomain without its own exact DNS record (`<slug>.onsmalltalk.com`)
+One Railway service holding the wildcard custom domain `*.firstdayopen.com`.
+Every subdomain without its own exact DNS record (`<slug>.firstdayopen.com`)
 resolves here; the router maps slug → origin service host and reverse-proxies.
 
 - **Dumb + stateless.** No client logic, no secrets, no database. `map.json`
